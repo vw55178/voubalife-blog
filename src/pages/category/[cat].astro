@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const categories = ['Uber543', '百貨543', '商圈543'];
+  const allPosts = await getCollection('posts');
+
+  return categories.map((cat) => {
+    const filteredPosts = allPosts
+      .filter((post) => post.data.category === cat)
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+    return {
+      params: { cat },
+      props: { posts: filteredPosts, category: cat },
+    };
+  });
+}
+
+const { posts, category } = Astro.props;
+---
+
+<BaseLayout title={`${category}｜米糕生活大體驗`}>
+  <section style="margin-bottom: 2.5rem;">
+    <h1 style="font-size: 1.85rem; margin-bottom: 0.5rem;">#{category}</h1>
+    <p style="color: var(--muted); margin: 0;">共 {posts.length} 篇文章</p>
+  </section>
+
+  {posts.length === 0 ? (
+    <p style="color: var(--muted);">這個分類的文章正在搬家中，敬請期待！</p>
+  ) : (
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      {posts.map((post) => (
+        <article style="padding: 1.25rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;">
+          <p style="font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem;">
+            {post.data.pubDate.toLocaleDateString('zh-TW')}
+          </p>
+          <h2 style="margin: 0 0 0.5rem; font-size: 1.2rem;">
+            <a href={`/posts/${post.slug}`} style="color: var(--text); text-decoration: none;">
+              {post.data.title}
+            </a>
+          </h2>
+          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+            {post.data.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>
