@@ -170,4 +170,84 @@ const posts = (await getCollection('posts')).sort(
 
     .post-card:hover {
       transform: translateY(-3px);
-      box-
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .category-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .category-pill:hover {
+      opacity: 0.85;
+    }
+
+    .post-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .post-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.3rem;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .post-title a {
+      color: var(--heading);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .post-title a:hover {
+      color: var(--accent);
+    }
+
+    .post-desc {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .read-more {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .read-more:hover {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 1.75rem 1.35rem;
+      }
+      .hero-card h1 {
+        font-size: 1.6rem;
+      }
+      .post-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</BaseLayout>
