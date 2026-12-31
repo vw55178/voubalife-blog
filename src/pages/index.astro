@@ -10,15 +10,20 @@ const posts = (await getCollection('posts')).sort(
 <BaseLayout>
   <!-- 品牌歡迎區塊 (Hero Section) -->
   <section class="hero-card">
-    <span class="hero-badge">獨立專欄・第一線觀察</span>
-    <h1>米糕生活大體驗｜<span class="hero-en">VoubaLife</span></h1>
-    <p class="hero-desc">
-      記錄 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。不講空泛道理，只分享親自跑過、待過、看過的第一線筆記。
-    </p>
-    <div class="hero-tags">
-      <a href="/category/Uber543" class="hero-tag">🚗 Uber543</a>
-      <a href="/category/百貨543" class="hero-tag">🛍️ 百貨543</a>
-      <a href="/category/商圈543" class="hero-tag">🏙️ 商圈543</a>
+    <div class="hero-banner-wrap">
+      <img src="/banner.png" alt="米糕生活大體驗｜VoubaLife" class="hero-banner" />
+    </div>
+    <div class="hero-body">
+      <span class="hero-badge">獨立專欄・第一線觀察</span>
+      <h1>米糕生活大體驗｜<span class="hero-en">VoubaLife</span></h1>
+      <p class="hero-desc">
+        記錄 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。不講空泛道理，只分享親自跑過、待過、看過的第一線筆記。
+      </p>
+      <div class="hero-tags">
+        <a href="/category/Uber543" class="hero-tag">🚗 Uber543</a>
+        <a href="/category/百貨543" class="hero-tag">🛍️ 百貨543</a>
+        <a href="/category/商圈543" class="hero-tag">🏙️ 商圈543</a>
+      </div>
     </div>
   </section>
 
@@ -59,21 +64,27 @@ const posts = (await getCollection('posts')).sort(
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 2.5rem 2.25rem;
       margin-bottom: 3rem;
       box-shadow: var(--card-shadow);
-      position: relative;
       overflow: hidden;
     }
 
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
+    .hero-banner-wrap {
       width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--heading), var(--accent));
+      aspect-ratio: 16 / 6;
+      overflow: hidden;
+      background: var(--heading);
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-body {
+      padding: 2rem 2.25rem;
     }
 
     .hero-badge {
@@ -239,8 +250,8 @@ const posts = (await getCollection('posts')).sort(
     }
 
     @media (max-width: 640px) {
-      .hero-card {
-        padding: 1.75rem 1.35rem;
+      .hero-body {
+        padding: 1.5rem 1.25rem;
       }
       .hero-card h1 {
         font-size: 1.6rem;
