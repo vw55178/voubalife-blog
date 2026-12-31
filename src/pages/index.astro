@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout>
+  <section style="margin-bottom: 3rem;">
+    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">米糕生活大體驗｜VoubaLife</h1>
+    <p style="color: var(--muted); margin: 0;">
+      記錄 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。
+    </p>
+  </section>
+
+  <section>
+    <h2 style="font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+      最新文章
+    </h2>
+    <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+      {posts.map((post) => (
+        <article style="padding: 1.25rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;">
+          <p style="font-size: 0.85rem; color: var(--accent); margin: 0 0 0.4rem;">
+            <a href={`/category/${post.data.category}`} style="color: inherit; text-decoration: none;">
+              #{post.data.category}
+            </a>
+            ・{post.data.pubDate.toLocaleDateString('zh-TW')}
+          </p>
+          <h3 style="margin: 0 0 0.5rem; font-size: 1.25rem;">
+            <a href={`/posts/${post.slug}`} style="color: var(--text); text-decoration: none;">
+              {post.data.title}
+            </a>
+          </h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+            {post.data.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
