@@ -258,7 +258,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <header>
       <div class="container nav-bar">
         <a href="/" class="site-title">
-          <img src="/avatar.png" alt="米糕生活大體驗" class="site-avatar" />
+          <img src="/avatar.jpeg" alt="米糕生活大體驗" class="site-avatar" />
           米糕生活大體驗
           <span class="brand-en">VoubaLife</span>
         </a>
@@ -288,10 +288,4 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <script>
       const btn = document.getElementById('themeToggle');
-      btn?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      });
-    </script>
-  </body>
-</html>
+      btn?.addEventListener
