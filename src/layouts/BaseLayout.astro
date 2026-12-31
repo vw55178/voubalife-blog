@@ -193,8 +193,99 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         color: var(--heading);
       }
 
-      /* 文章內文排版微調 */
       .article-content {
         background: var(--card-bg);
         padding: 2rem 2.25rem;
-        border
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: var(--card-shadow);
+      }
+
+      @media (max-width: 640px) {
+        .article-content {
+          padding: 1.35rem 1.25rem;
+          border-radius: 12px;
+        }
+      }
+
+      .article-content h2 {
+        margin-top: 2.25rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--accent-soft);
+      }
+
+      .article-content a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px dashed var(--accent);
+      }
+
+      .article-content a:hover {
+        border-bottom-style: solid;
+      }
+
+      .article-content ul, .article-content ol {
+        padding-left: 1.4rem;
+      }
+
+      .article-content li {
+        margin-bottom: 0.5rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 4.5rem;
+        padding: 2.25rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        color: var(--heading);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      footer a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-bar">
+        <a href="/" class="site-title">
+          <span class="brand-dot"></span>
+          米糕生活大體驗
+          <span class="brand-en">VoubaLife</span>
+        </a>
+        <nav>
+          <a href="/category/Uber543">Uber543</a>
+          <a href="/category/百貨543">百貨543</a>
+          <a href="/category/商圈543">商圈543</a>
+          <button id="themeToggle" aria-label="切換深淺色模式">深／淺色</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        <p style="margin: 0 0 0.5rem;">
+          © {new Date().getFullYear()} 米糕生活大體驗｜VoubaLife (voubalife.com)
+        </p>
+        <p style="margin: 0; font-size: 0.85rem;">
+          <a href="https://www.facebook.com/voubalife/" target="_blank" rel="noopener noreferrer">Facebook 粉絲專頁</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('themeToggle');
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('
