@@ -1,0 +1,155 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '米糕生活大體驗｜VoubaLife',
+  description = '分享 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+
+    <!-- 未來通過 Google AdSense 審核後，取消下方註解並換成你的 ca-pub ID -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+
+    <script is:inline>
+      const theme = (() => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --accent: #2563eb;
+        --card-bg: #f9fafb;
+      }
+      html.dark {
+        --bg: #111827;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --accent: #60a5fa;
+        --card-bg: #1f2937;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.8;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 0;
+        margin-bottom: 2.5rem;
+      }
+      .nav-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+      .site-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      nav a:hover {
+        color: var(--accent);
+      }
+      #themeToggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 0.3rem 0.65rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 4rem;
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-bar">
+        <a href="/" class="site-title">米糕生活大體驗｜VoubaLife</a>
+        <nav>
+          <a href="/category/Uber543">Uber543</a>
+          <a href="/category/百貨543">百貨543</a>
+          <a href="/category/商圈543">商圈543</a>
+          <button id="themeToggle" aria-label="切換深淺色模式">深／淺色</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© {new Date().getFullYear()} 米糕生活大體驗｜VoubaLife (voubalife.com)</p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('themeToggle');
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>
