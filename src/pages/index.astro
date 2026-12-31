@@ -8,36 +8,166 @@ const posts = (await getCollection('posts')).sort(
 ---
 
 <BaseLayout>
-  <section style="margin-bottom: 3rem;">
-    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">米糕生活大體驗｜VoubaLife</h1>
-    <p style="color: var(--muted); margin: 0;">
-      記錄 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。
+  <!-- 品牌歡迎區塊 (Hero Section) -->
+  <section class="hero-card">
+    <span class="hero-badge">獨立專欄・第一線觀察</span>
+    <h1>米糕生活大體驗｜<span class="hero-en">VoubaLife</span></h1>
+    <p class="hero-desc">
+      記錄 Uber543、百貨543 與商圈543 的真實職場觀察、生活經驗與實用攻略。不講空泛道理，只分享親自跑過、待過、看過的第一線筆記。
     </p>
+    <div class="hero-tags">
+      <a href="/category/Uber543" class="hero-tag">🚗 Uber543</a>
+      <a href="/category/百貨543" class="hero-tag">🛍️ 百貨543</a>
+      <a href="/category/商圈543" class="hero-tag">🏙️ 商圈543</a>
+    </div>
   </section>
 
+  <!-- 最新文章列表 -->
   <section>
-    <h2 style="font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-      最新文章
-    </h2>
-    <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <div class="section-header">
+      <h2>最新文章</h2>
+      <span class="post-count">共 {posts.length} 篇</span>
+    </div>
+
+    <div class="post-list">
       {posts.map((post) => (
-        <article style="padding: 1.25rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;">
-          <p style="font-size: 0.85rem; color: var(--accent); margin: 0 0 0.4rem;">
-            <a href={`/category/${post.data.category}`} style="color: inherit; text-decoration: none;">
+        <article class="post-card">
+          <div class="post-meta">
+            <a href={`/category/${post.data.category}`} class="category-pill">
               #{post.data.category}
             </a>
-            ・{post.data.pubDate.toLocaleDateString('zh-TW')}
-          </p>
-          <h3 style="margin: 0 0 0.5rem; font-size: 1.25rem;">
-            <a href={`/posts/${post.slug}`} style="color: var(--text); text-decoration: none;">
+            <span class="post-date">{post.data.pubDate.toLocaleDateString('zh-TW')}</span>
+          </div>
+          <h3 class="post-title">
+            <a href={`/posts/${post.slug}`}>
               {post.data.title}
             </a>
           </h3>
-          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+          <p class="post-desc">
             {post.data.description}
           </p>
+          <a href={`/posts/${post.slug}`} class="read-more">
+            閱讀全文 →
+          </a>
         </article>
       ))}
     </div>
   </section>
-</BaseLayout>
+
+  <style>
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem 2.25rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--heading), var(--accent));
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-card h1 {
+      font-size: 2rem;
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+      font-weight: 800;
+    }
+
+    .hero-en {
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+      font-size: 1rem;
+      max-width: 600px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--heading);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .hero-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .post-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .post-card {
+      padding: 1.5rem 1.75rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-
